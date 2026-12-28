@@ -5,14 +5,16 @@ title: "Cavity-modified molecular switching and two-qubit quantum optics"
 authors:
   - family-names: Abubakar
     given-names: Muhammad
-version: "1.1"
+version: "1.1.1"
 date-released: 2026-12-28
 repository-code: "https://github.com/bakar997/cavity-switching-dynamics"
 abstract: >-
-  Computational companion to an independent extension of a 2021 BS Physics
-  thesis. The software compares direct Langevin trajectories with forward
-  flux sampling in a double well, tests the effects of restarting cavity
-  variables and calculates a separate two-qubit avoided crossing.
+  An independent extension of Muhammad Abubakar's 2021 BS Physics thesis
+  on light and matter. A two-qubit calculation examines joint excitation
+  by one photon. A separate classical simulation tests how a cavity changes
+  molecular switching at a fixed free-energy barrier. Direct trajectories
+  and forward flux sampling resolve the roles of departures, returns and
+  the field state retained at a restart.
 keywords:
   - computational physics
   - quantum optics

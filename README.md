@@ -1,50 +1,54 @@
-# Cavity-modified molecular switching
+# Molecular switching in a cavity
 
 **Muhammad Abubakar** · Independent extension of my 2021 BS Physics thesis
 
-[Reproduce the result](#check-the-result) · [Methods](METHODS.md) · [Simulation records](data/) · [All estimates](results/estimates.csv)
+[Quantum optics](METHODS.md#two-qubit-calculation) · [Switching model](METHODS.md#a-fixed-equilibrium-barrier) · [Data](data/) · [Reproduce the results](#check-the-result)
 
-**Can a cavity slow a molecular transition without raising the free-energy barrier?** In this classical double-well model, coupling to a cavity oscillator reduced the rate of completed switches by **23.4%**. The molecule left the starting well about as often, but fewer excursions reached the other well.
+In my thesis, *Light matter interaction beyond the rotating wave approximation*, I studied how one photon can excite two qubits together. I [revisit that process](METHODS.md#two-qubit-calculation) here by following the transfer of energy from the cavity field to the qubits. In the closed quantum model, the probability of exciting both qubits reaches 96.1%.
 
-![A simulated trajectory crosses the saddle twice in the forward direction before completing one switch. On 64 direct trajectories the rate ratio falls from 0.966 for sign crossings to 0.766 for completed switches.](results/switching.png)
+A cavity field can also exchange energy with a moving molecule. The field takes time to respond, so its force can change the path of a molecule crossing a barrier. That led me to a second question.
 
-The orange dots mark two forward crossings of the saddle. Between them the molecule turns back. The green diamond marks its first arrival in the right-hand core. Counting the dots and counting the diamond answer different questions.
+**Can a cavity slow molecular switching without raising the free-energy barrier?**
+
+In a separate [classical model](METHODS.md#a-fixed-equilibrium-barrier), the barrier stays fixed by construction. Coupling the molecule to the field **reduced the rate of completed switches by 23.4%**. The molecule left its starting region about as often, but fewer excursions reached the other side.
+
+![One simulated passage crosses the saddle twice in the forward direction. On 64 trajectories, the coupled-to-uncoupled rate ratio falls from 0.966 for saddle crossings to 0.766 for completed switches.](results/switching.png)
+
+## When does a switch count?
+
+The green regions in the left panel mark the neighborhoods of the two stable configurations, A and B. The molecule leaves A, crosses the barrier, turns back and tries again. The orange dots mark **two forward crossings** of the barrier. The green diamond marks **one completed switch** into B.
+
+I counted events eight ways on the same 64 trajectories (right panel). At *c* = 0, every forward crossing of the barrier counts. As *c* increases, the molecule has to travel farther into the opposite well. Across all five boundaries tested from 0.4 to 1.0, the rate ratio stayed between 0.766 and 0.768.
+
+| What I counted | Coupled rate / uncoupled rate | 95% bootstrap interval |
+| --- | ---: | ---: |
+| Forward crossings of the barrier | 0.9660 | 0.8881–1.0525 |
+| Completed switches from A to B at *c* = 0.8 | **0.7664** | **0.6967–0.8433** |
+| Completed switches estimated by forward flux sampling | **0.7642** | **0.7431–0.7863** |
+
+A ratio of 1 means equal rates. Counting barrier crossings alone leaves equal rates plausible. Both methods for counting completed switches give intervals below 1. For direct counting, the 95% interval corresponds to a **15.7%–30.3% reduction**.
+
+## What happens after the molecule leaves A?
+
+I used [forward flux sampling](METHODS.md#separating-exits-from-successful-passages) on a separate set of 96 trajectories per condition. I measured how often the molecule left A and estimated the chance of reaching B before returning.
+
+Coupling changed the estimated exit rate by only 0.14%. The expected number of completed switches per 1,000 exits fell from **10.15 to 7.75**. [Follow one calculation by hand](data/README.md#one-launch-by-hand).
+
+## What must a simulation remember?
+
+I tested whether a simulation could save just the molecular state and reconstruct the field when it restarted. In 96 fresh coupled runs, replacing the cavity oscillator’s position with a thermal sample raised the rate estimate by 8.4%. Replacing only its momentum lowered the estimate by 9.6%. The physical coupling stayed fixed. These shifts show why I retained both field variables when estimating the rate. [Compare all four restart rules](METHODS.md#restarting-the-cavity).
 
 ## Check the result
 
-From the repository root, run this with Python 3.12. The first check uses only the standard library.
+Download the source ZIP from the [latest release](https://github.com/bakar997/cavity-switching-dynamics/releases/latest), extract it and run this in the project folder with Python 3.12. The first check uses only the standard library.
 
 ```bash
 python reproduce.py
 ```
 
-The script rebuilds 72 estimates from the CSV records. For the principal comparison, the [direct observations](data/direct.csv) give 1,101 switches in 472,865.43 time units at risk without coupling and 852 in 477,441.92 with coupling. Dividing those two rates gives **0.7664**.
+The script recomputes [72 estimates](results/estimates.csv) from the simulation records. At the main time step it prints `0.766424` for completed switches. The larger forward flux experiment gives `0.764225`.
 
-| Event or estimator | Coupled / free | 95% interval |
-| --- | ---: | ---: |
-| Every forward crossing of the saddle | 0.9660 | 0.8881–1.0525 |
-| Completed switch between cores | **0.7664** | **0.6967–0.8433** |
-| Forward flux sampling, 96 sources per condition | **0.7642** | **0.7431–0.7863** |
-
-The first two rows use the same 64 trajectories. The third uses a separate set of simulations. Each interval resamples entire trajectories or source launches, keeping their dependent observations together.
-
-## What changes after an exit?
-
-Forward flux sampling splits the rate into the frequency of exits and the probability of reaching the other well before returning. The exit flux changed by just **0.14%**. The estimated chance of success fell from **10.15 to 7.75 per 1,000 exits**.
-
-The state carried across each sampling interface matters. On 96 fresh coupled launches, drawing a new cavity position raised the estimate by 8.4%, while drawing a new momentum lowered it by 9.6%. At zero coupling, every protocol gave identical molecular outcomes.
-
-[Inspect the paired experiment](METHODS.md#restarting-the-cavity) · [View the effect sizes](results/restarts.png) · [Inspect a single launch](data/README.md#one-launch-by-hand)
-
-## Connection to my BS thesis
-
-My 2021 thesis, *Light matter interaction beyond the rotating wave approximation*, studied how one photon can excite two qubits. I revisit that question with [exact diagonalization](physics/spectrum.py), [time evolution](physics/transfer.py) and an [independent symmetry check](tests/test_spectrum.py). The extension asks a second question about how a cavity changes motion. The molecular rates come from a separate classical model.
-
-[See the avoided crossing and transfer](METHODS.md#two-qubit-calculation)
-
-## Reproduce the figures and simulations
-
-In a clean Python 3.12 environment, run the following commands from the repository root.
+For the intervals, tests, figures and a sample simulation replay, use a clean Python 3.12 environment.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -54,8 +58,8 @@ python -m physics.figures
 python -m physics.replay
 ```
 
-The last command replays 11 trajectories spanning every condition. Use `python -m physics.replay --all --workers 3` to reintegrate all 528. [Reproduction details](METHODS.md#reproduction-guide) explain the checks, outputs and expected numerical tolerances.
+The [reproduction guide](METHODS.md#reproduction-guide) also covers the full replay of 528 trajectories and the separate quantum calculation.
 
-**Scope.** The molecular calculation uses a reduced model with two thermal baths. The finer time steps support a lower rate, although the data do not establish convergence to within 5%. A measured rate for a specific molecule would require additional evidence.
+**Scope.** These rates describe a classical double well at one temperature with matched molecular and cavity frequencies. Two finer time steps support the reduction. Agreement within 5% remains unresolved, and the model gives no rate for a specific chemical reaction.
 
-Code and results · Version 1.1 · [Citation metadata](CITATION.cff) · [Background and references](METHODS.md#references)
+[Methods and references](METHODS.md) · [Data dictionary](data/README.md) · [Cite this work](CITATION.cff)
