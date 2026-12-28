@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.venv/
+build/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

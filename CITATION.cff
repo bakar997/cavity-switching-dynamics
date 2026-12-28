@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this version of the code and results when using these calculations."
+type: software
+title: "Cavity-modified molecular switching and two-qubit quantum optics"
+authors:
+  - family-names: Abubakar
+    given-names: Muhammad
+version: "1.1"
+date-released: 2026-12-28
+repository-code: "https://github.com/bakar997/cavity-switching-dynamics"
+abstract: >-
+  Computational companion to an independent extension of a 2021 BS Physics
+  thesis. The software compares direct Langevin trajectories with forward
+  flux sampling in a double well, tests the effects of restarting cavity
+  variables and calculates a separate two-qubit avoided crossing.
+keywords:
+  - computational physics
+  - quantum optics
+  - molecular dynamics
+  - forward flux sampling
+  - rare events
