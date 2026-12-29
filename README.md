@@ -6,6 +6,8 @@
 
 In my thesis, *Light matter interaction beyond the rotating wave approximation*, I studied how one photon can excite two qubits together. I [revisit that process](METHODS.md#two-qubit-calculation) here by following the transfer of energy from the cavity field to the qubits. In the closed quantum model, the probability of exciting both qubits reaches 96.1%.
 
+I then held the cavity frequency fixed and [compared two spectra](METHODS.md#two-qubit-spectra-at-a-fixed-cavity-frequency). Shifting both qubit frequencies down or up by 0.3% gave nearly the same line spacing, but the stronger line switched sides.
+
 A cavity field can also exchange energy with a moving molecule. The field takes time to respond, so its force can change the path of a molecule crossing a barrier. That led me to a second question.
 
 **Can a cavity slow molecular switching without raising the free-energy barrier?**

@@ -37,6 +37,21 @@ The gap sets a time scale. To find the probability of actually reaching the targ
 
 The [independent tests](tests/test_spectrum.py) construct the symmetric spin states directly, minimize the gap and vary the photon cutoff. The computed gap is **4.38% above** the value 0.00197 reported with [Figure 2 of the reference paper](https://arxiv.org/abs/1601.00886). That discrepancy remains unresolved.
 
+### Two-qubit spectra at a fixed cavity frequency
+
+Can the spacing between two spectral lines tell us which way the qubit frequencies shifted? I fixed the cavity frequency at 1.97978905, the value that minimized the gap for the unshifted qubits, then shifted both qubit frequencies together.
+
+| Shift of both qubit frequencies | Normalized line spacing | Lower line’s share of the pair’s weight |
+| --- | ---: | ---: |
+| −0.3% | 0.006250026 | 2.8% |
+| +0.3% | 0.006241172 | 97.2% |
+
+The spacings differ by only **0.14%** relative to the downward shift. The relative strengths give a clearer answer. The upper line dominates when both qubit frequencies decrease, and the lower line dominates when they increase.
+
+The spacing is the difference between the two transition frequencies in units of the unshifted qubit frequency. Each weight is the squared magnitude of the transition matrix element from the dressed ground state for the cavity probe $a + a^\dagger$. The last column gives `weight_lower / (weight_lower + weight_upper)` as a percentage.
+
+To reproduce the table, [install the dependencies](#reproduction-guide) and run `python -m physics.spectrum` from the repository root. Compare `eps_minus` and `eps_plus` in `build/optics/summary.json`. The [calculation](physics/spectrum.py) also writes the full frequency sweep to `build/optics/response.csv`.
+
 ## A fixed equilibrium barrier
 
 The quantum calculation illustrates why I checked the dynamics directly. In the molecular problem, knowing the energy cost of reaching the middle leaves a further question. Once a molecule gets there, how likely is it to keep moving into the other well?
